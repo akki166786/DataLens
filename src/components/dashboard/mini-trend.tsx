@@ -1,5 +1,6 @@
 "use client";
 
+import { memo } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Line, LineChart, ResponsiveContainer, YAxis } from "recharts";
 
@@ -13,7 +14,7 @@ const data = [
   { value: 1100 },
 ];
 
-export function MiniTrend() {
+export const MiniTrend = memo(function MiniTrend() {
   return (
     <Card>
       <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
@@ -38,4 +39,4 @@ export function MiniTrend() {
       </CardContent>
     </Card>
   );
-}
+});

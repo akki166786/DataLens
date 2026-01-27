@@ -64,7 +64,7 @@ export function AnalyticsChart() {
             Comparing revenue and profit across different time periods.
           </CardDescription>
         </div>
-        <Tabs value={view} onValueChange={(v) => setView(v as any)}>
+        <Tabs value={view} onValueChange={(v) => setView(v as "monthly" | "quarterly")}>
           <TabsList>
             <TabsTrigger value="monthly">Monthly</TabsTrigger>
             <TabsTrigger value="quarterly">Quarterly</TabsTrigger>

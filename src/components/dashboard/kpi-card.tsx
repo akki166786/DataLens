@@ -1,7 +1,8 @@
 "use client";
 
+import { memo } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { ReactNode } from "react";
+import type { ReactNode } from "react";
 
 interface KPICardProps {
   title: string;
@@ -10,7 +11,7 @@ interface KPICardProps {
   icon?: ReactNode;
 }
 
-export function KPICard({ title, value, description, icon }: KPICardProps) {
+export const KPICard = memo(function KPICard({ title, value, description, icon }: KPICardProps) {
   return (
     <Card>
       <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
@@ -25,4 +26,4 @@ export function KPICard({ title, value, description, icon }: KPICardProps) {
       </CardContent>
     </Card>
   );
-}
+});

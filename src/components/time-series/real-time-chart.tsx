@@ -2,7 +2,6 @@
 
 import { useEffect, useState, useRef, useCallback } from "react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
 import { Line, LineChart, ResponsiveContainer, XAxis, YAxis, Tooltip, CartesianGrid } from "recharts";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
@@ -15,12 +14,13 @@ interface DataPoint {
 }
 
 const MAX_POINTS = 20;
+const INITIAL_VALUE = 50000;
 
 export function RealTimeChart() {
   const [data, setData] = useState<DataPoint[]>([]);
   const [isLive, setIsLive] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const timerRef = useRef<NodeJS.Timeout | null>(null);
+  const lastValueRef = useRef(INITIAL_VALUE);
 
   const fetchLiveData = useCallback(async () => {
     try {
@@ -29,6 +29,7 @@ export function RealTimeChart() {
       const json = await response.json();
       const value = json.bpi.USD.rate_float;
       const time = new Date().toLocaleTimeString();
+      lastValueRef.current = value;
 
       setData((prev) => {
         const newData = [...prev, { time, value }];
@@ -44,30 +45,37 @@ export function RealTimeChart() {
 
   const generateMockData = useCallback(() => {
     const time = new Date().toLocaleTimeString();
-    const lastValue = data.length > 0 ? data[data.length - 1].value : 50000;
     const randomChange = (Math.random() - 0.5) * 200;
-    const value = lastValue + randomChange;
+    const value = lastValueRef.current + randomChange;
+    lastValueRef.current = value;
 
     setData((prev) => {
       const newData = [...prev, { time, value }];
       return newData.slice(-MAX_POINTS);
     });
-  }, [data]);
+  }, []);
+
+  const isLiveRef = useRef(isLive);
+  isLiveRef.current = isLive;
+  const fetchRef = useRef(fetchLiveData);
+  fetchRef.current = fetchLiveData;
+  const mockRef = useRef(generateMockData);
+  mockRef.current = generateMockData;
 
   useEffect(() => {
-    if (timerRef.current) clearInterval(timerRef.current);
+    const update = () => {
+      if (isLiveRef.current) fetchRef.current();
+      else mockRef.current();
+    };
 
-    const update = isLive ? fetchLiveData : generateMockData;
-    
-    // Initial call
-    update();
-    
-    timerRef.current = setInterval(update, 3000);
+    const id = setTimeout(update, 0);
+    const intervalId = setInterval(update, 3000);
 
     return () => {
-      if (timerRef.current) clearInterval(timerRef.current);
+      clearTimeout(id);
+      clearInterval(intervalId);
     };
-  }, [isLive, fetchLiveData, generateMockData]);
+  }, [isLive]);
 
   return (
     <div className="space-y-4">

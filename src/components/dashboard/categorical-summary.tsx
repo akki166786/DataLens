@@ -1,5 +1,6 @@
 "use client";
 
+import { memo } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";
 
@@ -12,7 +13,7 @@ const data = [
 
 const COLORS = ["#0088FE", "#00C49F", "#FFBB28", "#FF8042"];
 
-export function CategoricalSummary() {
+export const CategoricalSummary = memo(function CategoricalSummary() {
   return (
     <Card className="col-span-1 md:col-span-2 lg:col-span-1">
       <CardHeader>
@@ -32,7 +33,7 @@ export function CategoricalSummary() {
                 dataKey="value"
               >
                 {data.map((entry, index) => (
-                  <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+                  <Cell key={entry.name} fill={COLORS[index % COLORS.length]} />
                 ))}
               </Pie>
               <Tooltip 
@@ -56,4 +57,4 @@ export function CategoricalSummary() {
       </CardContent>
     </Card>
   );
-}
+});

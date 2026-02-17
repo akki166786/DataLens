@@ -30,7 +30,7 @@ function GridHeader({
 }) {
   return (
     <div
-      className="flex shrink-0 border-b bg-muted/50 text-left text-sm font-medium"
+      className="sticky top-0 z-10 flex shrink-0 border-b bg-muted/80 text-left text-sm font-medium backdrop-blur"
       style={{ height: HEADER_HEIGHT }}
       role="row"
     >
@@ -60,7 +60,7 @@ const GridRow = memo(function GridRowComponent({
 }) {
   return (
     <div
-      className="flex border-b border-border/50 bg-background text-sm hover:bg-muted/30"
+      className="flex border-b border-border/40 bg-background text-sm transition-colors hover:bg-muted/30"
       style={style}
       role="row"
     >
@@ -119,7 +119,7 @@ export const VirtualizedGrid = memo(function VirtualizedGrid({
 
   return (
     <div
-      className="overflow-x-auto overflow-y-hidden rounded-md border"
+      className="overflow-x-auto overflow-y-hidden rounded-xl border bg-card/60"
       style={{ height: containerHeight }}
     >
       <div style={{ minWidth: TOTAL_WIDTH }}>

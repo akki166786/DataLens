@@ -1,15 +1,13 @@
 import { RealTimeChart } from "@/components/time-series/real-time-chart";
+import { SectionHeader } from "@/components/dashboard/section-header";
 
 export default function TimeSeriesPage() {
   return (
-    <div className="space-y-6">
-      <div>
-        <h2 className="text-2xl font-bold tracking-tight">Time Series Analytics</h2>
-        <p className="text-muted-foreground">
-          Real-time data streaming and incremental rendering demonstration.
-        </p>
-      </div>
-
+    <div className="space-y-5">
+      <SectionHeader
+        title="Real-Time Stream"
+        description="Live and simulated telemetry with resilient fallback and controlled updates."
+      />
       <RealTimeChart />
     </div>
   );

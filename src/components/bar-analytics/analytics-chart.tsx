@@ -1,11 +1,10 @@
 "use client";
 
-import { useState, useMemo } from "react";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { useMemo, useState } from "react";
+import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Bar, BarChart, ResponsiveContainer, XAxis, YAxis, Tooltip, Legend, CartesianGrid } from "recharts";
 
-// Raw data - separate from derived state
 const RAW_MONTHLY_DATA = [
   { month: "Jan", revenue: 4500, cost: 3000 },
   { month: "Feb", revenue: 5200, cost: 3200 },
@@ -24,17 +23,15 @@ const RAW_MONTHLY_DATA = [
 export function AnalyticsChart() {
   const [view, setView] = useState<"monthly" | "quarterly">("monthly");
 
-  // Derived data - memoized
   const processedData = useMemo(() => {
     if (view === "monthly") {
-      return RAW_MONTHLY_DATA.map(item => ({
+      return RAW_MONTHLY_DATA.map((item) => ({
         ...item,
         profit: item.revenue - item.cost,
-        margin: (((item.revenue - item.cost) / item.revenue) * 100).toFixed(1)
+        margin: Number((((item.revenue - item.cost) / item.revenue) * 100).toFixed(1)),
       }));
     }
 
-    // Aggregate into quarters
     const quarters = [
       { name: "Q1", revenue: 0, cost: 0 },
       { name: "Q2", revenue: 0, cost: 0 },
@@ -48,21 +45,19 @@ export function AnalyticsChart() {
       quarters[qIndex].cost += item.cost;
     });
 
-    return quarters.map(q => ({
+    return quarters.map((q) => ({
       ...q,
       profit: q.revenue - q.cost,
-      margin: (((q.revenue - q.cost) / q.revenue) * 100).toFixed(1)
+      margin: Number((((q.revenue - q.cost) / q.revenue) * 100).toFixed(1)),
     }));
   }, [view]);
 
   return (
-    <Card className="w-full">
-      <CardHeader className="flex flex-col items-start justify-between space-y-4 md:flex-row md:items-center md:space-y-0">
+    <Card>
+      <CardHeader className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-center">
         <div>
           <CardTitle>Financial Performance</CardTitle>
-          <CardDescription>
-            Comparing revenue and profit across different time periods.
-          </CardDescription>
+          <CardDescription>Revenue and profit comparison with period-level aggregation.</CardDescription>
         </div>
         <Tabs value={view} onValueChange={(v) => setView(v as "monthly" | "quarterly")}>
           <TabsList>
@@ -72,44 +67,26 @@ export function AnalyticsChart() {
         </Tabs>
       </CardHeader>
       <CardContent>
-        <div className="h-[450px] w-full">
+        <div className="h-[460px] w-full">
           <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={processedData} margin={{ top: 20, right: 30, left: 20, bottom: 5 }}>
+            <BarChart data={processedData} margin={{ top: 12, right: 20, left: 10, bottom: 5 }}>
               <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="hsl(var(--muted-foreground)/0.1)" />
-              <XAxis 
-                dataKey={view === "monthly" ? "month" : "name"} 
+              <XAxis dataKey={view === "monthly" ? "month" : "name"} fontSize={12} tickLine={false} axisLine={false} />
+              <YAxis
                 fontSize={12}
                 tickLine={false}
                 axisLine={false}
-                stroke="hsl(var(--muted-foreground))"
-              />
-              <YAxis 
-                fontSize={12}
-                tickLine={false}
-                axisLine={false}
-                stroke="hsl(var(--muted-foreground))"
                 tickFormatter={(value) => `$${value.toLocaleString()}`}
               />
-              <Tooltip 
+              <Tooltip
                 contentStyle={{ backgroundColor: "hsl(var(--background))", borderColor: "hsl(var(--border))" }}
                 itemStyle={{ color: "hsl(var(--foreground))" }}
                 cursor={{ fill: "hsl(var(--muted)/0.2)" }}
               />
-              <Legend verticalAlign="top" height={36}/>
-              <Bar 
-                dataKey="revenue" 
-                name="Revenue" 
-                fill="hsl(var(--primary))" 
-                radius={[4, 4, 0, 0]} 
-                barSize={view === "monthly" ? 30 : 60}
-              />
-              <Bar 
-                dataKey="profit" 
-                name="Profit" 
-                fill="hsl(var(--chart-2, #2eb88a))" 
-                radius={[4, 4, 0, 0]} 
-                barSize={view === "monthly" ? 30 : 60}
-              />
+              <Legend verticalAlign="top" height={32} />
+              <Bar dataKey="revenue" name="Revenue" fill="hsl(var(--primary))" radius={[6, 6, 0, 0]} barSize={view === "monthly" ? 24 : 48} />
+              <Bar dataKey="cost" name="Cost" fill="hsl(var(--chart-4))" radius={[6, 6, 0, 0]} barSize={view === "monthly" ? 24 : 48} />
+              <Bar dataKey="profit" name="Profit" fill="hsl(var(--chart-2))" radius={[6, 6, 0, 0]} barSize={view === "monthly" ? 24 : 48} />
             </BarChart>
           </ResponsiveContainer>
         </div>

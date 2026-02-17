@@ -1,12 +1,15 @@
 "use client";
 
-import { useState, useMemo, useCallback } from "react";
-import { getMockGridData, type SortKey, type SortDir } from "@/lib/mock-grid-data";
-import { useDebouncedValue } from "@/hooks/use-debounced-value";
+import { useCallback, useMemo, useState } from "react";
+import { Database, Filter, Users } from "lucide-react";
 import { GridToolbar } from "@/components/data-grid/grid-toolbar";
 import { VirtualizedGrid } from "@/components/data-grid/virtualized-grid";
+import { MetricCard } from "@/components/dashboard/metric-card";
+import { SectionHeader } from "@/components/dashboard/section-header";
+import { useDebouncedValue } from "@/hooks/use-debounced-value";
+import { getMockGridData, type SortDir, type SortKey } from "@/lib/mock-grid-data";
 
-const GRID_HEIGHT = 480;
+const GRID_HEIGHT = 520;
 const DEFAULT_PAGE_SIZE = 100;
 
 function filterRows(
@@ -68,25 +71,22 @@ export default function DataGridPage() {
   const totalPages = Math.max(1, Math.ceil(totalFiltered / pageSize));
   const clampedPage = Math.min(page, totalPages);
   const pageStart = (clampedPage - 1) * pageSize;
-  const pageRows = useMemo(
-    () => sorted.slice(pageStart, pageStart + pageSize),
-    [sorted, pageStart, pageSize]
+  const pageRows = useMemo(() => sorted.slice(pageStart, pageStart + pageSize), [sorted, pageStart, pageSize]);
+
+  const handleSort = useCallback(
+    (key: SortKey) => {
+      if (sortKey === key) {
+        setSortDir((d) => (d === "asc" ? "desc" : "asc"));
+      } else {
+        setSortKey(key);
+        setSortDir("asc");
+      }
+      setPage(1);
+    },
+    [sortKey]
   );
 
-  const handleSort = useCallback((key: SortKey) => {
-    if (sortKey === key) {
-      setSortDir((d) => (d === "asc" ? "desc" : "asc"));
-    } else {
-      setSortKey(key);
-      setSortDir("asc");
-    }
-    setPage(1);
-  }, [sortKey]);
-
-  const handlePageChange = useCallback(
-    (p: number) => setPage(Math.max(1, Math.min(totalPages, p))),
-    [totalPages]
-  );
+  const handlePageChange = useCallback((p: number) => setPage(Math.max(1, Math.min(totalPages, p))), [totalPages]);
 
   const handlePageSizeChange = useCallback((size: number) => {
     setPageSize(size);
@@ -102,22 +102,25 @@ export default function DataGridPage() {
     setRoleFilter(v);
     setPage(1);
   }, []);
+
   const handleRegionFilter = useCallback((v: string) => {
     setRegionFilter(v);
     setPage(1);
   }, []);
+
   const handleStatusFilter = useCallback((v: string) => {
     setStatusFilter(v);
     setPage(1);
   }, []);
 
   return (
-    <div className="space-y-6">
-      <div>
-        <h2 className="text-2xl font-bold tracking-tight">Data Grid</h2>
-        <p className="text-muted-foreground">
-          Large dataset with virtualization, sorting, filtering, and search.
-        </p>
+    <div className="space-y-5">
+      <SectionHeader title="Operations Data Grid" description="Analyze thousands of records with filter, sort, pagination, and virtualization." />
+
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <MetricCard label="Total Records" value={rawData.length.toLocaleString()} delta="Synthetic operational dataset" trend="neutral" icon={<Database className="size-4 text-muted-foreground" />} />
+        <MetricCard label="Filtered Records" value={totalFiltered.toLocaleString()} delta={search ? "Search and filters applied" : "Showing all records"} trend="neutral" icon={<Filter className="size-4 text-muted-foreground" />} />
+        <MetricCard label="Visible Rows" value={pageRows.length.toString()} delta={`Page ${clampedPage} of ${totalPages}`} trend="neutral" icon={<Users className="size-4 text-muted-foreground" />} />
       </div>
 
       <GridToolbar
@@ -136,13 +139,7 @@ export default function DataGridPage() {
         onPageChange={handlePageChange}
       />
 
-      <VirtualizedGrid
-        rows={pageRows}
-        sortKey={sortKey}
-        sortDir={sortDir}
-        onSort={handleSort}
-        containerHeight={GRID_HEIGHT}
-      />
+      <VirtualizedGrid rows={pageRows} sortKey={sortKey} sortDir={sortDir} onSort={handleSort} containerHeight={GRID_HEIGHT} />
     </div>
   );
 }

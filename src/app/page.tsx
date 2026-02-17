@@ -1,37 +1,60 @@
-import { KPICard } from "@/components/dashboard/kpi-card";
-import { MiniTrend } from "@/components/dashboard/mini-trend";
+import { Activity, DollarSign, TrendingUp, Users } from "lucide-react";
 import { CategoricalSummary } from "@/components/dashboard/categorical-summary";
-import { DollarSign, Users } from "lucide-react";
+import { KPIAnalysis } from "@/components/dashboard/kpi-analysis";
+import { MetricCard } from "@/components/dashboard/metric-card";
+import { MiniTrend } from "@/components/dashboard/mini-trend";
+import { SectionHeader } from "@/components/dashboard/section-header";
 
 export default function DashboardPage() {
   return (
-    <div className="space-y-6">
-      <div>
-        <h2 className="text-2xl font-bold tracking-tight">Dashboard Overview</h2>
-        <p className="text-muted-foreground">
-          A high-level view of your platform performance.
-        </p>
-      </div>
+    <div className="space-y-5">
+      <SectionHeader
+        title="Executive Overview"
+        description="Monitor top-line performance, growth velocity, and regional contribution in one place."
+      />
 
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-        <KPICard
-          title="Total Revenue"
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <MetricCard
+          label="Total Revenue"
           value="$128,430"
-          description="+20.1% from last month"
+          delta="+20.1% month over month"
+          trend="up"
           icon={<DollarSign className="size-4 text-muted-foreground" />}
         />
-        <KPICard
-          title="Active Users"
+        <MetricCard
+          label="Active Users"
           value="2,350"
-          description="+180 since yesterday"
+          delta="+180 in the past 24 hours"
+          trend="up"
           icon={<Users className="size-4 text-muted-foreground" />}
         />
-        <MiniTrend />
-        <CategoricalSummary />
+        <MetricCard
+          label="Conversion"
+          value="4.82%"
+          delta="+0.34% from baseline"
+          trend="up"
+          icon={<TrendingUp className="size-4 text-muted-foreground" />}
+        />
+        <MetricCard
+          label="System Health"
+          value="99.94%"
+          delta="Stable across all regions"
+          trend="neutral"
+          icon={<Activity className="size-4 text-muted-foreground" />}
+        />
       </div>
 
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-7">
-        {/* Placeholder for more detailed view if needed, but the requirements asked for 4 widgets */}
+      <div className="grid gap-4 xl:grid-cols-3">
+        <div className="xl:col-span-2">
+          <KPIAnalysis />
+        </div>
+        <MiniTrend />
+      </div>
+
+      <div className="grid gap-4 xl:grid-cols-3">
+        <div className="xl:col-span-2">
+          <CategoricalSummary />
+        </div>
       </div>
     </div>
   );

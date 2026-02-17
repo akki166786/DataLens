@@ -19,6 +19,8 @@ Open [http://localhost:3000](http://localhost:3000).
 | **/time-series** | Real-time line chart. Live (CoinDesk BTC) or simulated mode. |
 | **/bar-analytics** | Revenue vs profit. Monthly / quarterly. Raw + derived, memoized. |
 | **/data-grid** | 7.5k rows, virtualization, sort, filter, search, pagination. |
+| **/weather-analytics** | Real-time weather dashboard (Open-Meteo public API). |
+| **/market-analytics** | Market dashboard with Highcharts + public stock data feed. |
 
 ## Why mock data?
 
@@ -50,4 +52,4 @@ Free public APIs are unreliable (rate limits, downtime, CORS). If the CoinDesk f
 
 ## Tech stack
 
-Next.js 16, React 19, TypeScript, Tailwind CSS, shadcn/ui, Recharts. No auth, backend, or database.
+Next.js 16, React 19, TypeScript, Tailwind CSS, shadcn/ui, Recharts, and Highcharts (CDN). No auth, backend, or database.

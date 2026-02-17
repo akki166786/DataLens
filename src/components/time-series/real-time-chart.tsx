@@ -6,6 +6,7 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
+import { AXIS_TICK, CHART_1, GRID_STROKE, TOOLTIP_BG, TOOLTIP_BORDER, TOOLTIP_TEXT } from "@/lib/chart-colors";
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
 interface DataPoint {
@@ -136,27 +137,29 @@ export function RealTimeChart() {
           <div className="h-[420px] w-full">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={data}>
-                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="hsl(var(--muted-foreground)/0.1)" />
-                <XAxis dataKey="time" fontSize={12} tickLine={false} axisLine={false} stroke="hsl(var(--muted-foreground))" />
+                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke={GRID_STROKE} />
+                <XAxis dataKey="time" fontSize={12} tickLine={false} axisLine={false} tick={{ fill: AXIS_TICK }} stroke={AXIS_TICK} />
                 <YAxis
                   fontSize={12}
                   tickLine={false}
                   axisLine={false}
                   domain={["auto", "auto"]}
-                  stroke="hsl(var(--muted-foreground))"
+                  tick={{ fill: AXIS_TICK }}
+                  stroke={AXIS_TICK}
                   tickFormatter={(value) => `$${value.toLocaleString()}`}
                 />
                 <Tooltip
-                  contentStyle={{ backgroundColor: "hsl(var(--background))", borderColor: "hsl(var(--border))" }}
-                  itemStyle={{ color: "hsl(var(--foreground))" }}
+                  contentStyle={{ backgroundColor: TOOLTIP_BG, borderColor: TOOLTIP_BORDER, color: TOOLTIP_TEXT }}
+                  itemStyle={{ color: TOOLTIP_TEXT }}
+                  labelStyle={{ color: TOOLTIP_TEXT }}
                 />
                 <Line
                   type="monotone"
                   dataKey="value"
-                  stroke="hsl(var(--primary))"
+                  stroke={CHART_1}
                   strokeWidth={2.5}
-                  dot={{ r: 0 }}
-                  activeDot={{ r: 4 }}
+                  dot={{ r: 3, fill: CHART_1 }}
+                  activeDot={{ r: 5, fill: CHART_1, stroke: CHART_1 }}
                   isAnimationActive={false}
                 />
               </LineChart>

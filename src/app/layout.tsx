@@ -33,7 +33,7 @@ export default function RootLayout({
                     <Input className="pl-8" placeholder="Search dashboards..." />
                   </div>
                 </div>
-                <button className="rounded-md border border-border/60 bg-card p-2 text-muted-foreground transition hover:text-foreground" type="button" aria-label="Notifications">
+                <button className="rounded-md border border-border/60 bg-card p-2 text-muted-foreground transition-colors hover:bg-muted hover:border-muted-foreground/30 hover:text-foreground" type="button" aria-label="Notifications">
                   <Bell className="size-4" />
                 </button>
               </div>

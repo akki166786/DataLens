@@ -17,7 +17,7 @@ const trendStyle = {
 
 export function MetricCard({ label, value, delta, trend, icon }: MetricCardProps) {
   return (
-    <Card className="border-border/70 bg-gradient-to-b from-card to-card/70">
+    <Card className="border-border/60 transition-all hover:border-muted-foreground/25 hover:shadow-sm">
       <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
         <CardTitle className="text-sm font-medium text-muted-foreground">{label}</CardTitle>
         {icon}

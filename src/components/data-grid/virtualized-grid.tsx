@@ -38,7 +38,10 @@ function GridHeader({
         <button
           key={key}
           type="button"
-          className={cn("flex items-center gap-1 px-2 hover:bg-muted", key === "id" && "justify-end")}
+          className={cn(
+            "flex cursor-pointer items-center gap-1 rounded px-2 py-1.5 transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+            key === "id" && "justify-end"
+          )}
           style={{ width, minWidth: width }}
           onClick={() => onSort(key)}
         >
@@ -60,7 +63,7 @@ const GridRow = memo(function GridRowComponent({
 }) {
   return (
     <div
-      className="flex border-b border-border/40 bg-background text-sm transition-colors hover:bg-muted/30"
+      className="flex border-b border-border/40 bg-background text-sm transition-colors duration-150 hover:bg-muted/50"
       style={style}
       role="row"
     >
@@ -109,17 +112,18 @@ export const VirtualizedGrid = memo(function VirtualizedGrid({
   if (rows.length === 0) {
     return (
       <div
-        className="flex flex-col items-center justify-center rounded-md border border-dashed py-12 text-muted-foreground"
+        className="flex flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-border/60 bg-muted/20 py-16"
         style={{ height: containerHeight, minWidth: TOTAL_WIDTH }}
       >
-        <p className="text-sm">No rows match your filters.</p>
+        <p className="text-sm font-medium text-foreground">No rows match your filters.</p>
+        <p className="text-xs text-muted-foreground">Try adjusting search or filters.</p>
       </div>
     );
   }
 
   return (
     <div
-      className="overflow-x-auto overflow-y-hidden rounded-xl border bg-card/60"
+      className="overflow-x-auto overflow-y-hidden rounded-xl border border-border/60 bg-card"
       style={{ height: containerHeight }}
     >
       <div style={{ minWidth: TOTAL_WIDTH }}>

@@ -1,6 +1,7 @@
 "use client";
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { AXIS_TICK, CHART_1, CHART_2, GRID_STROKE, TOOLTIP_BG, TOOLTIP_BORDER, TOOLTIP_TEXT } from "@/lib/chart-colors";
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
 const data = [
@@ -26,22 +27,24 @@ export function KPIAnalysis() {
             <AreaChart data={data}>
               <defs>
                 <linearGradient id="rev" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="hsl(var(--primary))" stopOpacity={0.6} />
-                  <stop offset="95%" stopColor="hsl(var(--primary))" stopOpacity={0.08} />
+                  <stop offset="5%" stopColor={CHART_1} stopOpacity={0.6} />
+                  <stop offset="95%" stopColor={CHART_1} stopOpacity={0.08} />
                 </linearGradient>
                 <linearGradient id="ses" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="hsl(var(--chart-2))" stopOpacity={0.45} />
-                  <stop offset="95%" stopColor="hsl(var(--chart-2))" stopOpacity={0.04} />
+                  <stop offset="5%" stopColor={CHART_2} stopOpacity={0.45} />
+                  <stop offset="95%" stopColor={CHART_2} stopOpacity={0.04} />
                 </linearGradient>
               </defs>
-              <CartesianGrid vertical={false} stroke="hsl(var(--muted-foreground)/0.15)" />
-              <XAxis dataKey="period" tickLine={false} axisLine={false} />
-              <YAxis tickLine={false} axisLine={false} />
+              <CartesianGrid vertical={false} stroke={GRID_STROKE} />
+              <XAxis dataKey="period" tickLine={false} axisLine={false} tick={{ fill: AXIS_TICK }} />
+              <YAxis tickLine={false} axisLine={false} tick={{ fill: AXIS_TICK }} />
               <Tooltip
-                contentStyle={{ backgroundColor: "hsl(var(--card))", borderColor: "hsl(var(--border))" }}
+                contentStyle={{ backgroundColor: TOOLTIP_BG, borderColor: TOOLTIP_BORDER, color: TOOLTIP_TEXT }}
+                itemStyle={{ color: TOOLTIP_TEXT }}
+                labelStyle={{ color: TOOLTIP_TEXT }}
               />
-              <Area type="monotone" dataKey="revenue" stroke="hsl(var(--primary))" fill="url(#rev)" strokeWidth={2} />
-              <Area type="monotone" dataKey="sessions" stroke="hsl(var(--chart-2))" fill="url(#ses)" strokeWidth={2} />
+              <Area type="monotone" dataKey="revenue" stroke={CHART_1} fill="url(#rev)" strokeWidth={2} />
+              <Area type="monotone" dataKey="sessions" stroke={CHART_2} fill="url(#ses)" strokeWidth={2} />
             </AreaChart>
           </ResponsiveContainer>
         </div>

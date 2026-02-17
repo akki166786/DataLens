@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Script from "next/script";
+import { AXIS_LABEL, CHART_LINE, CHART_VOLUME, LEGEND_LABEL } from "@/lib/chart-colors";
 import { TrendingUp } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -55,20 +56,20 @@ export function MarketDashboard() {
       chart: { backgroundColor: "transparent", height: 420 },
       xAxis: {
         categories: rows.map((r) => r.date),
-        labels: { style: { color: "#94a3b8" } },
+        labels: { style: { color: AXIS_LABEL } },
       },
       yAxis: [
-        { title: { text: "Price" }, labels: { style: { color: "#94a3b8" } } },
-        { title: { text: "Volume" }, opposite: true, labels: { style: { color: "#94a3b8" } } },
+        { title: { text: "Price" }, labels: { style: { color: AXIS_LABEL } } },
+        { title: { text: "Volume" }, opposite: true, labels: { style: { color: AXIS_LABEL } } },
       ],
       tooltip: { shared: true },
-      legend: { itemStyle: { color: "#cbd5e1" } },
+      legend: { itemStyle: { color: LEGEND_LABEL } },
       series: [
         {
           type: "line",
           name: `${ticker} Close`,
           data: rows.map((r) => r.close),
-          color: "#60a5fa",
+          color: CHART_LINE,
           lineWidth: 2.5,
           marker: { enabled: false },
         },
@@ -77,7 +78,7 @@ export function MarketDashboard() {
           yAxis: 1,
           name: "Volume",
           data: rows.map((r) => r.volume),
-          color: "rgba(94, 234, 212, 0.45)",
+          color: CHART_VOLUME,
         },
       ],
       credits: { enabled: false },

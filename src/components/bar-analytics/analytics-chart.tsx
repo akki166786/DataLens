@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { AXIS_TICK, BAR_COST, BAR_PROFIT, BAR_REVENUE, GRID_STROKE, LEGEND_LABEL, TOOLTIP_BG, TOOLTIP_BORDER, TOOLTIP_TEXT } from "@/lib/chart-colors";
 
 const RAW_MONTHLY_DATA = [
   { month: "Jan", revenue: 4500, cost: 3000 },
@@ -70,23 +71,25 @@ export function AnalyticsChart() {
         <div className="h-[460px] w-full">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={processedData} margin={{ top: 12, right: 20, left: 10, bottom: 5 }}>
-              <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="hsl(var(--muted-foreground)/0.1)" />
-              <XAxis dataKey={view === "monthly" ? "month" : "name"} fontSize={12} tickLine={false} axisLine={false} />
+              <CartesianGrid strokeDasharray="3 3" vertical={false} stroke={GRID_STROKE} />
+              <XAxis dataKey={view === "monthly" ? "month" : "name"} fontSize={12} tickLine={false} axisLine={false} tick={{ fill: AXIS_TICK }} />
               <YAxis
                 fontSize={12}
                 tickLine={false}
                 axisLine={false}
+                tick={{ fill: AXIS_TICK }}
                 tickFormatter={(value) => `$${value.toLocaleString()}`}
               />
               <Tooltip
-                contentStyle={{ backgroundColor: "hsl(var(--background))", borderColor: "hsl(var(--border))" }}
-                itemStyle={{ color: "hsl(var(--foreground))" }}
-                cursor={{ fill: "hsl(var(--muted)/0.2)" }}
+                contentStyle={{ backgroundColor: TOOLTIP_BG, borderColor: TOOLTIP_BORDER, color: TOOLTIP_TEXT }}
+                itemStyle={{ color: TOOLTIP_TEXT }}
+                labelStyle={{ color: TOOLTIP_TEXT }}
+                cursor={{ fill: "rgba(148, 163, 184, 0.12)" }}
               />
-              <Legend verticalAlign="top" height={32} />
-              <Bar dataKey="revenue" name="Revenue" fill="hsl(var(--primary))" radius={[6, 6, 0, 0]} barSize={view === "monthly" ? 24 : 48} />
-              <Bar dataKey="cost" name="Cost" fill="hsl(var(--chart-4))" radius={[6, 6, 0, 0]} barSize={view === "monthly" ? 24 : 48} />
-              <Bar dataKey="profit" name="Profit" fill="hsl(var(--chart-2))" radius={[6, 6, 0, 0]} barSize={view === "monthly" ? 24 : 48} />
+              <Legend verticalAlign="top" height={32} wrapperStyle={{ color: LEGEND_LABEL }} />
+              <Bar dataKey="revenue" name="Revenue" fill={BAR_REVENUE} radius={[6, 6, 0, 0]} barSize={view === "monthly" ? 24 : 48} />
+              <Bar dataKey="cost" name="Cost" fill={BAR_COST} radius={[6, 6, 0, 0]} barSize={view === "monthly" ? 24 : 48} />
+              <Bar dataKey="profit" name="Profit" fill={BAR_PROFIT} radius={[6, 6, 0, 0]} barSize={view === "monthly" ? 24 : 48} />
             </BarChart>
           </ResponsiveContainer>
         </div>

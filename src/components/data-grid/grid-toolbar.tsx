@@ -48,7 +48,7 @@ export const GridToolbar = memo(function GridToolbar({
   const end = Math.min(page * pageSize, totalFiltered);
 
   return (
-    <div className="rounded-xl border bg-card/70 p-4">
+    <div className="rounded-xl border border-border/60 bg-card p-4">
       <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
         <div className="flex flex-wrap items-center gap-3">
           <div className="w-full min-w-[200px] sm:w-72">
@@ -117,10 +117,10 @@ export const GridToolbar = memo(function GridToolbar({
             {start}–{end} of {totalFiltered}
           </span>
           <div className="flex gap-1">
-            <Button variant="outline" size="icon" className="h-8 w-8" onClick={() => onPageChange(page - 1)} disabled={page <= 1} aria-label="Previous page">
+            <Button variant="outline" size="icon" className="h-8 w-8 transition-colors hover:bg-muted hover:border-muted-foreground/30" onClick={() => onPageChange(page - 1)} disabled={page <= 1} aria-label="Previous page">
               <ChevronLeft className="size-4" />
             </Button>
-            <Button variant="outline" size="icon" className="h-8 w-8" onClick={() => onPageChange(page + 1)} disabled={page >= totalPages} aria-label="Next page">
+            <Button variant="outline" size="icon" className="h-8 w-8 transition-colors hover:bg-muted hover:border-muted-foreground/30" onClick={() => onPageChange(page + 1)} disabled={page >= totalPages} aria-label="Next page">
               <ChevronRight className="size-4" />
             </Button>
           </div>

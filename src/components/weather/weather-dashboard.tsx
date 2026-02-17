@@ -2,9 +2,10 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { CloudRain, ThermometerSun, Wind } from "lucide-react";
-import { Area, AreaChart, CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { AXIS_TICK, CHART_1, CHART_2, CHART_3, GRID_STROKE, TOOLTIP_BG, TOOLTIP_BORDER, TOOLTIP_TEXT } from "@/lib/chart-colors";
+import { Area, AreaChart, CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
 const CITIES = {
   London: { lat: 51.5072, lon: -0.1276 },
@@ -112,13 +113,33 @@ export function WeatherDashboard() {
             <div className="h-[340px]">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={rows}>
-                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="hsl(var(--muted-foreground)/0.1)" />
-                  <XAxis dataKey="time" tickLine={false} axisLine={false} />
-                  <YAxis yAxisId="left" tickLine={false} axisLine={false} />
-                  <YAxis yAxisId="right" orientation="right" tickLine={false} axisLine={false} />
-                  <Tooltip />
-                  <Line yAxisId="left" type="monotone" dataKey="temperature" stroke="hsl(var(--chart-1))" dot={false} strokeWidth={2.5} />
-                  <Line yAxisId="right" type="monotone" dataKey="humidity" stroke="hsl(var(--chart-2))" dot={false} strokeWidth={2.5} />
+                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke={GRID_STROKE} />
+                  <XAxis dataKey="time" tickLine={false} axisLine={false} tick={{ fill: AXIS_TICK }} />
+                  <YAxis yAxisId="left" tickLine={false} axisLine={false} tick={{ fill: AXIS_TICK }} />
+                  <YAxis yAxisId="right" orientation="right" tickLine={false} axisLine={false} tick={{ fill: AXIS_TICK }} />
+                  <Tooltip
+                    contentStyle={{ backgroundColor: TOOLTIP_BG, borderColor: TOOLTIP_BORDER, color: TOOLTIP_TEXT }}
+                    itemStyle={{ color: TOOLTIP_TEXT }}
+                    labelStyle={{ color: TOOLTIP_TEXT }}
+                  />
+                  <Line
+                    yAxisId="left"
+                    type="monotone"
+                    dataKey="temperature"
+                    stroke={CHART_1}
+                    strokeWidth={2.5}
+                    dot={{ r: 3, fill: CHART_1 }}
+                    activeDot={{ r: 5, fill: CHART_1, stroke: CHART_1 }}
+                  />
+                  <Line
+                    yAxisId="right"
+                    type="monotone"
+                    dataKey="humidity"
+                    stroke={CHART_2}
+                    strokeWidth={2.5}
+                    dot={{ r: 3, fill: CHART_2 }}
+                    activeDot={{ r: 5, fill: CHART_2, stroke: CHART_2 }}
+                  />
                 </LineChart>
               </ResponsiveContainer>
             </div>
@@ -134,11 +155,24 @@ export function WeatherDashboard() {
             <div className="h-[340px]">
               <ResponsiveContainer width="100%" height="100%">
                 <AreaChart data={rows}>
-                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="hsl(var(--muted-foreground)/0.1)" />
-                  <XAxis dataKey="time" tickLine={false} axisLine={false} />
-                  <YAxis tickFormatter={(v) => `${v}%`} tickLine={false} axisLine={false} />
-                  <Tooltip />
-                  <Area type="monotone" dataKey="precipitation" stroke="hsl(var(--chart-3))" fill="hsl(var(--chart-3)/0.35)" strokeWidth={2.5} />
+                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke={GRID_STROKE} />
+                  <XAxis dataKey="time" tickLine={false} axisLine={false} tick={{ fill: AXIS_TICK }} />
+                  <YAxis tickFormatter={(v) => `${v}%`} tickLine={false} axisLine={false} tick={{ fill: AXIS_TICK }} />
+                  <Tooltip
+                    contentStyle={{ backgroundColor: TOOLTIP_BG, borderColor: TOOLTIP_BORDER, color: TOOLTIP_TEXT }}
+                    itemStyle={{ color: TOOLTIP_TEXT }}
+                    labelStyle={{ color: TOOLTIP_TEXT }}
+                  />
+                  <Area
+                    type="monotone"
+                    dataKey="precipitation"
+                    stroke={CHART_3}
+                    fill={CHART_3}
+                    fillOpacity={0.35}
+                    strokeWidth={2.5}
+                    dot={{ r: 3, fill: CHART_3 }}
+                    activeDot={{ r: 5, fill: CHART_3, stroke: CHART_3 }}
+                  />
                 </AreaChart>
               </ResponsiveContainer>
             </div>
